@@ -1,3 +1,3 @@
 # proposal
 
-Project proposal for 3o14 in latex.
+Project proposal for overlayFS for RedoxOS in tex.
