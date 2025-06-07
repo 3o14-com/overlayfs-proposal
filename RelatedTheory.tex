@@ -9,12 +9,14 @@ RedoxOS implements a microkernel design that prioritizes minimalism and safety. 
 The scheme system in RedoxOS extends the Unix ``everything is a file'' philosophy by treating all system resources as URL-addressable entities. Resources are accessed through scheme URLs following the format scheme:resource, where the scheme identifies the service type and resource specifies the particular resource within that service. For example, files are accessed via `file:/path/to/file', network connections through `tcp:server:port', and time information via time:monotonic. Each scheme is implemented as a user-space service that handles requests for its resource type, implementing a standard interface that includes operations like open, read, write, and close. The kernel routes operations to appropriate scheme handlers based on URL parsing, providing a uniform abstraction that allows innovative resource implementations while maintaining compatibility with standard file operations. This design enables flexible system composition where new resource types can be added without kernel modification.
 
 \section{Overlay Filesystem}
-An overlay filesystem (OverlayFS) is a union filesystem that combines multiple directories into a single merged view. It typically consists of a lower directory (read-only) and an upper directory (writable), with changes being written to the upper layer while preserving the lower layer. The filesystem implements copy-on-write semantics, where files are copied from the lower to upper layer only when modifications occur. Deletion handling is achieved through whiteout files - special marker files that indicate a file or directory has been deleted. The overlay filesystem must handle various edge cases including directory merging, metadata updates, and atomic operations.
-\\
+
+An overlay filesystem (OverlayFS) is a union filesystem that combines multiple directories into a single merged view. \\
 
 \begin{figure}[h]
-  \centering
-    \includegraphics[width=0.75\textwidth]{Graphics/OverlayFS.png}
-    \caption{Visual Representation of Layers in an Overlay Filesystem}
-    \label{fig:example}
+	\centering
+	\includegraphics[width=0.70\textwidth]{Graphics/OverlayFS.png}
+	\caption{Visual Representation of Layers in an Overlay Filesystem}
+	\label{fig:example}
 \end{figure}
+
+It typically consists of a lower directory (read-only) and an upper directory (writable), with changes being written to the upper layer while preserving the lower layer. The filesystem implements copy-on-write semantics, where files are copied from the lower to upper layer only when modifications occur. Deletion handling is achieved through whiteout files - special marker files that indicate a file or directory has been deleted. The overlay filesystem must handle various edge cases including directory merging, metadata updates, and atomic operations.
