@@ -6,3 +6,9 @@ _region*
 *.toc
 .auctex-auto
 *.toc
+main.bbl
+main.blg
+main.fls
+main.fdb_latexmk
+main.bbl
+main.bbl
