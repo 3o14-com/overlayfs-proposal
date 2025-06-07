@@ -1,13 +1,18 @@
 \pagenumbering{arabic}
 \chapter{INTRODUCTION}
 \section{Background}
+Redox is a Unix-like general-purpose microkernel-based operating system written in Rust, aiming to bring the innovations of Rust to a modern microkernel, a full set of programs and be a complete alternative to Linux and BSD. It was inspired by various works like Plan 9, Minix, seL4, BSD, and Linux. Unlike monolithic kernels, RedoxOS implements most system services as user-space processes that communicate through a scheme-based I/O system. This architecture provides several advantages including fault isolation, easier debugging, and enhanced security through Rust's memory safety guarantees. The operating system's filesystem layer is implemented as schemes, where each filesystem type operates as a separate service, providing a clean abstraction for different storage mechanisms.
 
-Intro
+OverlayFS is a union mount filesystem implementation for Linux. It combines multiple different underlying mount points into one, resulting in a single directory structure that contains underlying files and sub-directories from all sources. Common applications overlay a read/write partition over a read-only partition, such as with LiveCDs and IoT devices with limited flash memory write cycles.
 \section{Gap Identification}
-Gap
+Currently, RedoxOS lacks support for overlay filesystems, which are crucial for modern containerization, live systems, and package management. While traditional filesystems like ext4 and FAT are supported through the scheme system, there is no implementation of a union filesystem that can combine multiple layers into a single coherent view. This prevents RedoxOS from supporting containerization efficiently, implementing live CD/USB systems with persistent changes, or providing atomic package updates. The absence of overlay filesystem support represents a significant gap in RedoxOS's filesystem capabilities compared to other modern operating systems.
 
 \section{Motivation}
-Motive
-
+Overlay filesystems have become essential components in modern operating systems, serving critical roles in containerization, system deployment, and package management. Container technologies like Docker rely heavily on overlay filesystems to implement efficient image layering, where a base read-only image can be shared among multiple containers with individual writable layers for modifications. Live operating systems use overlay filesystems to provide the illusion of a writable system while running from read-only media, with changes stored in RAM or on writable storage. Additionally, overlay filesystems enable atomic system updates, snapshot capabilities, and efficient storage utilization. For RedoxOS to compete with mainstream operating systems and support modern deployment patterns, implementing overlay filesystem support is crucial.
 \section{Objectives}
-Objective
+The primary objectives of this project are:
+\begin{itemize}
+    \item Create a union filesystem combining an editable upper-level filesystem and immutable lower-level filesystem that are merged into a single file system Scheme
+    \item Develop whiteout file system for tracking deletions.
+    \item Implement file elevation mechanism like Copy-On-Write to handle modification of files in lower level.
+\end{itemize}
