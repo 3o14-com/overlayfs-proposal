@@ -1,16 +1,8 @@
 \chapter{LITERATURE REVIEW}
 
-\section{Linux OverlayFS Implementation}
-
-The Linux kernel's overlayfs implementation, documented in the kernel documentation \cite{OverlayFilesystem} , provides the foundational reference for overlay filesystem design. Linux overlayfs supports multiple lower layers, implements sophisticated whiteout mechanisms using special file types (DT\_WHT), and handles complex scenarios like opaque directories and metadata-only updates. The Linux implementation uses extended attributes (xattrs) for storing overlay-specific metadata, though this approach may need adaptation for RedoxOS due to limited xattr support in existing RedoxOS filesystems.
-
-\section{Docker's Overlay Filesystem Usage}
-
-Docker extensively uses overlay filesystems for implementing container image layers. Docker's approach demonstrates practical overlay filesystem usage patterns, including how to handle large numbers of layers, optimization strategies for common operations, and integration with container runtime systems. Docker's experience highlights the importance of efficient copy-on-write mechanisms and the challenges of managing complex layer hierarchies.
-
 \section{Use Case}
 \subsection{Virtualization}
-In virtualization, OverlayFS offers an efficient method for managing virtual machine disk images. A common base image, containing the operating system and standard software, can serve as a read-only lower layer. Multiple virtual machines can then share this single base image, with each VM's individual changes, such as user files and configuration updates, being written to a unique, writable upper layer. This copy-on-write approach significantly reduces disk space consumption and accelerates the provisioning of new virtual machines, as there is no need to duplicate the entire base OS for each instance.
+In virtualization, OverlayFS offers an efficient method for managing virtual machine disk images \cite{Virtualization}. A common base image, containing the operating system and standard software, can serve as a read-only lower layer. Multiple virtual machines can then share this single base image, with each VM's individual changes, such as user files and configuration updates, being written to a unique, writable upper layer. This copy-on-write approach significantly reduces disk space consumption and accelerates the provisioning of new virtual machines, as there is no need to duplicate the entire base OS for each instance.
 
 \subsection{Containerization}
 Containerization is a primary use case for OverlayFS, as exemplified by Docker. Container images are built in a series of read-only layers, where each layer represents a set of file system changes (e.g., installing a software package). When a container is launched, these immutable layers are stacked as the lower layers of an OverlayFS mount. A new writable upper layer is then added for the running container. All write operations performed by the container, such as creating log files or temporary data, are isolated to this upper layer. This architecture allows for the efficient sharing of common layers among multiple containers and ensures that the underlying image remains pristine, facilitating lightweight, fast, and reproducible container deployments.
@@ -20,4 +12,13 @@ OverlayFS is fundamental to the functionality of modern Live USB operating syste
 
 \subsection{System Rescue}
 In system rescue and recovery environments, OverlayFS provides a flexible and safe workspace. A rescue system is typically booted from a read-only medium like a CD-ROM or a write-protected USB drive. This read-only system image acts as the lower layer. By mounting an overlay with a RAM-backed upper layer, an administrator can write files, download repair tools, and modify configurations in a temporary, writable filesystem. This prevents any accidental or permanent changes to the core rescue tools on the boot medium, guaranteeing the integrity and reliability of the recovery environment for subsequent use.
+
+\section{Implementations}
+\subsection{Linux OverlayFS}
+
+The Linux kernel's overlayfs implementation, documented in the kernel documentation \cite{OverlayFilesystem} , provides the foundational reference for overlay filesystem design. Linux overlayfs supports multiple lower layers, implements sophisticated whiteout mechanisms using special file types (DT\_WHT), and handles complex scenarios like opaque directories and metadata-only updates. The Linux implementation uses extended attributes (xattrs) for storing overlay-specific metadata, though this approach may need adaptation for RedoxOS due to limited xattr support in existing RedoxOS filesystems.
+
+\section{Docker's Overlay Filesystem Usage}
+
+Docker extensively uses overlay filesystems for implementing container image layers. Docker's approach demonstrates practical overlay filesystem usage patterns, including how to handle large numbers of layers, optimization strategies for common operations, and integration with container runtime systems. Docker's experience highlights the importance of efficient copy-on-write mechanisms and the challenges of managing complex layer hierarchies.
 
