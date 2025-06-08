@@ -1,3 +1,18 @@
 \chapter{METHODOLOGY}
 
-Meth
+\section{Requirement Analysis and Design Phase}
+The project will begin with a comprehensive analysis of RedoxOS's scheme architecture and existing filesystem implementations. This phase will involve studying the current filesystem schemes, understanding the scheme trait requirements, and identifying integration points for the overlay filesystem. We will design the overlay filesystem architecture, defining the data structures, algorithms for file operations, and the scheme interface implementation. The design will follow RedoxOS conventions and leverage Rust's type system for safety guarantees.
+
+\section{Prototype Model}
+\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.70\textwidth]{Graphics/methodology.png}
+	\caption{Prototype Model}
+	\label{fig:Prototype Model of Developemnt}
+\end{figure}
+
+
+Following a iterative development methodology, we will implement a Minimum Viable Product (MVP) that supports basic overlay functionality including read-only lower layer, writable upper layer, copy-on-write semantics, and whiteout file handling. The implementation will be developed incrementally, starting with basic file operations and gradually adding support for directories, metadata operations, and edge cases. Each iteration will include unit tests and integration tests to ensure correctness.
+
+\section{Testing}
+The testing approach will utilize a delegate pattern where the core overlay logic is separated from the RedoxOS-specific scheme implementation. This allows for comprehensive unit testing of the overlay algorithms on standard development platforms while maintaining a thin adaptation layer for RedoxOS integration. We will develop test suites covering normal operations, edge cases, error conditions, and performance scenarios.
