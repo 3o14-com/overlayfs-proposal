@@ -1,4 +1,4 @@
-@misc{OverlayFilesystem,
+@online{OverlayFilesystem,
   title = {Overlay Filesystem},
   author = {N. Brown},
   organization = {Kernel.org},
@@ -7,13 +7,42 @@
   url = {https://kernel.org/doc/html/latest/filesystems/overlayfs.html},
 }
 
-@misc{Virtualization,
+@online{Virtualization,
   title = {Using OverlayFS to Save Disk Space},
   author = {Jonas Scholz},
   organization = {e2b.dev},
-  date = {2025-02-12},
+  year = {2025},
   type = {Blog Post},
   url = {
          https://e2b.dev/blog/scaling-firecracker-using-overlayfs-to-save-disk-space
+         },
+}
+
+@inproceedings{Containers,
+  author = {Mizusawa, Naoki and Kon, Joichiro and Seki, Yuya and Tao, Jian and
+            Yamaguchi, Saneyasu},
+  booktitle = {2018 IEEE International Conference on Smart Computing (SMARTCOMP)
+               },
+  title = {Performance Improvement of File Operations on OverlayFS for
+           Containers},
+  year = {2018},
+  volume = {},
+  number = {},
+  pages = {297-302},
+  keywords = {
+              Synchronization;Containers;Writing;Virtualization;Computers;Servers;Operating
+              systems;container-based virtualization;OverlayFS;Docker;server
+              consolidation},
+  doi = {10.1109/SMARTCOMP.2018.00019},
+}
+
+@online{OverlayFSCommit,
+  title = {Overlay Filesystem},
+  author = {Miklos Szeredi},
+  organization = {Linux Kernel Source Tree},
+  year = {2014},
+  type = {Commit},
+  url = {
+         https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=e9be9d5e76e34872f0c37d72e25bc27fe9e2c54c
          },
 }
