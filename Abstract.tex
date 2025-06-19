@@ -1,7 +1,10 @@
+\newpage
+\addcontentsline{toc}{chapter}{ABSTRACT}
 \chapter*{ABSTRACT}
 This project proposes the design and implementation of an overlay filesystem (OverlayFS) for RedoxOS, a microkernel operating system written in Rust. Overlay filesystems are essential components in modern computing, supporting containerization technologies, live operating systems, and atomic package management through union filesystem semantics. Currently, RedoxOS lacks native support for overlay filesystems, which limits its applicability in cloud computing, containerization, and other contemporary deployment environments.
 
 The proposed implementation will introduce an overlay filesystem that combines read-only lower layers with writable upper layers, presenting a unified and coherent view to applications. It will incorporate copy-on-write semantics for file modifications, whiteout mechanisms to track deletions, and seamless integration with RedoxOS's scheme-based I/O architecture. This addition aims to enhance RedoxOS's flexibility and modernize its storage capabilities.
+
 
 
 \textbf{Keywords}: overlay filesystem, union filesystem, RedoxOS, microkernel, copy-on-write, containerization, scheme-based I/O
